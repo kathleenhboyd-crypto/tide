@@ -8,6 +8,7 @@ import { useApp } from '../state';
 import { Chip, Seg, SectionTitle, Sheet } from '../ui/bits';
 import { Icon } from '../ui/icons';
 import { Report } from './Report';
+import { AskClaude } from './AskClaude';
 
 export function More() {
   const { data, setSettings, toast } = useApp();
@@ -16,6 +17,7 @@ export function More() {
   const [med, setMed] = useState<Medication | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [keyOpen, setKeyOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
   const [restoreOpen, setRestoreOpen] = useState(false);
   const [wipeOpen, setWipeOpen] = useState(false);
   const [persisted, setPersisted] = useState<boolean | null>(null);
@@ -57,10 +59,18 @@ export function More() {
           </div>
           <Icon name="chevronRight" size={18} class="faint" />
         </button>
+        <button class="list-row" onClick={() => setAskOpen(true)}>
+          <span class="card-icon"><Icon name="ai" size={20} /></span>
+          <div class="grow">
+            <div class="t">Analyze with Claude</div>
+            <div class="tiny faint">Copy your patterns into a Claude chat, free with your plan</div>
+          </div>
+          <Icon name="chevronRight" size={18} class="faint" />
+        </button>
         <button class="list-row" onClick={() => setKeyOpen(true)}>
           <span class="card-icon"><Icon name="ai" size={20} /></span>
           <div class="grow">
-            <div class="t">Ask Claude setup</div>
+            <div class="t">Ask Claude in Tide (optional)</div>
             <div class="tiny faint">{data.settings.apiKey ? `Key saved on this phone · ${data.settings.model === 'claude-opus-5-5' ? 'Opus 5.5' : 'Sonnet 5.5'}` : 'Add your Anthropic API key'}</div>
           </div>
           <Icon name="chevronRight" size={18} class="faint" />
@@ -138,6 +148,7 @@ export function More() {
       <MedSheet med={med} onClose={() => setMed(null)} />
       <ImportSheet open={importOpen} onClose={() => setImportOpen(false)} />
       <KeySheet open={keyOpen} onClose={() => setKeyOpen(false)} />
+      <AskClaude open={askOpen} onClose={() => setAskOpen(false)} />
       <RestoreSheet open={restoreOpen} onClose={() => setRestoreOpen(false)} />
       <WipeSheet open={wipeOpen} onClose={() => setWipeOpen(false)} />
     </div>

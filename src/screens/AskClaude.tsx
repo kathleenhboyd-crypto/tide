@@ -15,7 +15,7 @@ const STARTERS = [
 ];
 
 export function AskClaude({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { data, a, saveAnswer, removeAnswer, setTab } = useApp();
+  const { data, a, saveAnswer, removeAnswer, setTab, toast } = useApp();
   const [q, setQ] = useState(STARTERS[0]);
   const [stage, setStage] = useState<'ask' | 'preview' | 'running' | 'done'>('ask');
   const [summary, setSummary] = useState('');
@@ -63,7 +63,7 @@ export function AskClaude({ open, onClose }: { open: boolean; onClose: () => voi
         setViewing(null);
       }}
       title={viewed ? 'Saved answer' : 'Ask Claude'}
-      sub={viewed ? viewed.question : 'Personal analysis using your data and current research.'}
+      sub={viewed ? viewed.question : 'Personal analysis of your patterns, with current research.'}
     >
       {viewed ? (
         <>
@@ -78,15 +78,6 @@ export function AskClaude({ open, onClose }: { open: boolean; onClose: () => voi
         </>
       ) : stage === 'ask' ? (
         <>
-          {!key && (
-            <div class="notice plum" style={{ marginBottom: 14 }}>
-              <Icon name="lock" size={20} />
-              <div class="small">
-                Ask Claude needs your own Anthropic API key, saved only on this phone.{' '}
-                <button class="link-btn" onClick={() => { onClose(); setTab('more'); }}>Add it in Settings</button>. You can still download the analysis packet below and bring it to any Claude chat.
-              </div>
-            </div>
-          )}
           <label class="field">
             <span>Your question</span>
             <textarea class="input" value={q} onInput={(e) => setQ((e.target as HTMLTextAreaElement).value)} />
@@ -96,17 +87,40 @@ export function AskClaude({ open, onClose }: { open: boolean; onClose: () => voi
               <Chip size="sm" label={s.length > 44 ? s.slice(0, 42) + '…' : s} onClick={() => setQ(s)} />
             ))}
           </div>
-          <button class="btn block" disabled={!q.trim()} onClick={() => { setSummary(buildSummary(data, a)); setStage('preview'); }}>
-            Review what will be sent
-          </button>
-          <button
-            class="btn secondary block"
-            style={{ marginTop: 10 }}
-            onClick={() => download(`tide-analysis-packet-${stamp()}.md`, buildSummary(data, a), 'text/markdown')}
-          >
-            <Icon name="download" size={18} />
-            Download analysis packet
-          </button>
+
+          <div class="card soft tight" style={{ marginBottom: 12 }}>
+            <div class="row" style={{ alignItems: 'flex-start' }}>
+              <span class="card-icon"><Icon name="ai" size={20} /></span>
+              <div class="grow">
+                <div style={{ fontWeight: 600 }}>Ask in your Claude app (free)</div>
+                <div class="tiny muted" style={{ marginTop: 2 }}>
+                  Copies your question plus a summary of your patterns. Open the Claude app, start a new chat, and paste. Uses your existing Claude plan.
+                </div>
+              </div>
+            </div>
+            <div class="row" style={{ marginTop: 12 }}>
+              <button class="btn grow" disabled={!q.trim()} onClick={async () => toast((await copyText(packetText(q, buildSummary(data, a)))) ? 'Copied. Paste it into a new Claude chat.' : 'Could not copy. Use Download instead.')}>
+                <Icon name="doc" size={18} />
+                Copy for Claude
+              </button>
+              <button class="btn secondary" aria-label="Download analysis packet" onClick={() => download(`tide-analysis-packet-${stamp()}.md`, packetText(q, buildSummary(data, a)), 'text/markdown')}>
+                <Icon name="download" size={18} />
+                File
+              </button>
+            </div>
+          </div>
+
+          {key ? (
+            <button class="btn secondary block" disabled={!q.trim()} onClick={() => { setSummary(buildSummary(data, a)); setStage('preview'); }}>
+              <Icon name="sparkle" size={18} />
+              Answer here in Tide (uses your API key)
+            </button>
+          ) : (
+            <p class="tiny faint" style={{ margin: '4px 2px 0' }}>
+              Prefer answers inside Tide? That needs a separate pay-as-you-go Anthropic API key.{' '}
+              <button class="link-btn tiny" onClick={() => { onClose(); setTab('more'); }}>Set it up in You</button>
+            </p>
+          )}
           {data.answers.length > 0 && (
             <>
               <div class="divider" />
@@ -167,4 +181,36 @@ function Sources({ sources }: { sources: { title: string; url: string }[] }) {
       ))}
     </div>
   );
+}
+
+/** The text you paste into a Claude chat: your question, how to answer, then your data summary. */
+export function packetText(question: string, summary: string): string {
+  return [
+    question.trim(),
+    '',
+    'Please analyze my Tide data summary below. Use current, high-quality research (guidelines, large cohorts like SWAN, systematic reviews, and careful interpreters like Dr. Gillian Goddard) and say how strong the evidence is for each point. Offer more than one possible explanation where the data allows, give practical suggestions, and tell me clearly what is worth raising with my doctor. Plain language, no em dashes.',
+    '',
+    summary,
+  ].join('\n');
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      const ok = document.execCommand('copy');
+      t.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
 }
