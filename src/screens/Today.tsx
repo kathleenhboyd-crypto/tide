@@ -7,11 +7,13 @@ import { useApp } from '../state';
 import { CycleRing } from '../viz/CycleRing';
 import { Icon } from '../ui/icons';
 import { LogPanel } from './LogPanel';
-import { CheckinCard } from './Checkin';
+import { CheckinCard, MRSSheet, mrsBand, mrsTotal } from './Checkin';
 
 export function Today({ action }: { action?: string | null }) {
   const { a, data, setTab } = useApp();
   const [showPhase, setShowPhase] = useState(false);
+  const [mrsOpen, setMrsOpen] = useState(false);
+  const [mrsSnoozed, setMrsSnoozed] = useState(() => readSnooze() >= today());
   const p = a.prediction;
   const ph = a.phase;
   const last = a.lastPeriod;
@@ -107,6 +109,16 @@ export function Today({ action }: { action?: string | null }) {
       )}
 
       <div class="stack" style={{ marginTop: 18 }}>
+        {!data.mrs.some((m) => m.date.startsWith(today().slice(0, 7))) && !mrsSnoozed && (
+          <MonthlyPrompt
+            last={data.mrs[data.mrs.length - 1]}
+            onStart={() => setMrsOpen(true)}
+            onLater={() => {
+              writeSnooze(addDays(today(), 3));
+              setMrsSnoozed(true);
+            }}
+          />
+        )}
         {a.insights.activeSignals.length > 0 && !last?.ongoing && (
           <div class="notice plum">
             <Icon name="sparkle" size={20} />
@@ -180,6 +192,8 @@ export function Today({ action }: { action?: string | null }) {
         <CheckinCard date={d} />
       </div>
 
+      <MRSSheet open={mrsOpen} onClose={() => setMrsOpen(false)} />
+
       {backupDue && data.entries.length > 20 && (
         <button class="notice plum" style={{ width: '100%', textAlign: 'left', marginTop: 14 }} onClick={() => setTab('more')}>
           <Icon name="download" size={20} />
@@ -225,6 +239,49 @@ function LateCard() {
       <p class="small muted" style={{ margin: 0 }}>
         One long cycle is rarely a concern. If several in a row run long, or you go 60+ days, that is a perimenopause marker Tide will note on your Journey, and a good thing to mention at your next visit.
       </p>
+    </div>
+  );
+}
+
+const SNOOZE_KEY = 'tide.mrsSnoozeUntil';
+function readSnooze(): string {
+  try {
+    return localStorage.getItem(SNOOZE_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+function writeSnooze(until: string) {
+  try {
+    localStorage.setItem(SNOOZE_KEY, until);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Shown once a month until the Menopause Rating Scale check-in is done. "Later" hides it for 3 days. */
+function MonthlyPrompt({ last, onStart, onLater }: { last?: { date: string; scores: number[] }; onStart: () => void; onLater: () => void }) {
+  const month = new Date().toLocaleString('en-US', { month: 'long' });
+  return (
+    <div class="card" style={{ borderColor: 'color-mix(in srgb, var(--luteal) 35%, var(--line))' }}>
+      <div class="card-title">
+        <span class="card-icon" style={{ background: 'var(--luteal-soft)', color: 'var(--luteal)' }}>
+          <Icon name="timeline" size={20} />
+        </span>
+        <div>
+          <h3>Your {month} check-in</h3>
+          <div class="tiny faint">11 quick questions, about 2 minutes</div>
+        </div>
+      </div>
+      <p class="small muted" style={{ margin: '4px 0 12px' }}>
+        {last
+          ? `Last time (${fmtShort(last.date)}) you scored ${mrsTotal(last.scores)}, ${mrsBand(mrsTotal(last.scores)).toLowerCase()}. Doing it monthly shows how symptoms shift over the years.`
+          : 'Doing it monthly shows how symptoms shift over the years.'}
+      </p>
+      <div class="row">
+        <button class="btn grow" onClick={onStart}>Start</button>
+        <button class="btn ghost" onClick={onLater}>Later</button>
+      </div>
     </div>
   );
 }
