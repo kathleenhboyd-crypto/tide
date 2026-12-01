@@ -1,0 +1,370 @@
+{
+  "version": "2026-12-01.2",
+  "updated": "2026-12-01",
+  "notes": [
+    {
+      "id": "straw",
+      "title": "How perimenopause is staged (STRAW+10)",
+      "grade": "Strong",
+      "summary": "STRAW+10 is the standard international system for describing reproductive aging. It is based on bleeding patterns, with hormone levels as supporting criteria.",
+      "points": [
+        "Late reproductive stage: subtle changes in flow and cycle length begin; cycles often shorten slightly.",
+        "Early menopausal transition: a persistent difference of 7 or more days in the length of consecutive cycles, recurring within 10 cycles.",
+        "Late menopausal transition: an interval of 60 or more days without a period. Hot flashes become likely.",
+        "Menopause: 12 months after the final period."
+      ],
+      "meaning": "Tide checks your cycles against these markers. They describe a pattern, not a diagnosis, and hormone tests vary too much day to day in perimenopause to confirm a stage on their own.",
+      "sources": [
+        {
+          "title": "Harlow et al. Executive summary of STRAW+10. J Clin Endocrinol Metab, 2012",
+          "url": "https://doi.org/10.1210/jc.2011-3362"
+        }
+      ]
+    },
+    {
+      "id": "figo",
+      "title": "What counts as a typical cycle (FIGO)",
+      "grade": "Strong",
+      "summary": "The International Federation of Gynecology and Obstetrics defines normal limits for cycle frequency, regularity, duration and volume.",
+      "points": [
+        "Frequency: 24 to 38 days between period starts.",
+        "Regularity: shortest-to-longest variation of 7 days or less (ages 26 to 41) or 9 days or less (ages 18 to 25 and 42 to 45). Summaries of FIGO differ slightly on this split, so treat 7 to 9 days as the general limit.",
+        "Duration: 8 days or fewer of bleeding.",
+        "Volume: heavy is defined by its effect on your life, not a measured amount."
+      ],
+      "meaning": "Tide labels your averages as typical or atypical using these limits.",
+      "sources": [
+        {
+          "title": "Munro et al. FIGO systems for normal and abnormal uterine bleeding, 2018 revision. Int J Gynaecol Obstet",
+          "url": "https://doi.org/10.1002/ijgo.12666"
+        },
+        {
+          "title": "StatPearls: Physiology, Menstrual Cycle (FIGO limits explained)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29763196/"
+        }
+      ]
+    },
+    {
+      "id": "cycle-shortening",
+      "title": "Why cycles often shorten in your 40s",
+      "grade": "Strong",
+      "summary": "As egg supply declines, FSH rises earlier in the cycle and follicles develop faster, so the follicular phase shortens. The luteal phase stays more constant.",
+      "points": [
+        "Shorter cycles (for example 28 to 25 days) are often the first measurable change, years before periods become irregular.",
+        "Later, some cycles skip ovulation, which can make cycles longer and periods heavier."
+      ],
+      "meaning": "A gradual shortening in your history is expected in the late reproductive stage and not, by itself, a concern unless cycles drop under 21 days.",
+      "sources": [
+        {
+          "title": "Harlow et al. STRAW+10, 2012",
+          "url": "https://doi.org/10.1210/jc.2011-3362"
+        }
+      ]
+    },
+    {
+      "id": "heavy-bleeding",
+      "title": "Heavy periods in perimenopause",
+      "grade": "Strong",
+      "summary": "Heavy menstrual bleeding is common in the menopausal transition, often after anovulatory cycles, and it is treatable. It is defined by impact on quality of life.",
+      "points": [
+        "Warning signs: flooding, changing protection every 1 to 2 hours, clots larger than about 2.5 cm (a quarter), periods over 8 days.",
+        "Heavy periods can lead to iron deficiency, which causes fatigue, breathlessness, hair shedding and poor concentration.",
+        "Fibroids and polyps are more common in the 40s and can also cause heavy bleeding."
+      ],
+      "meaning": "If Tide flags heavy bleeding, ask about a CBC and ferritin, and about treatment options.",
+      "sources": [
+        {
+          "title": "NICE guideline NG88: Heavy menstrual bleeding",
+          "url": "https://www.nice.org.uk/guidance/ng88"
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "title": "Low iron mimics perimenopause",
+      "grade": "Strong",
+      "summary": "Iron deficiency, with or without anemia, is common in people with heavy periods and shares many symptoms with perimenopause.",
+      "points": [
+        "Fatigue, dizziness, palpitations, restless legs, hair shedding and brain fog can all come from low iron.",
+        "Ferritin is the usual test for iron stores."
+      ],
+      "meaning": "If your periods are heavy and you feel drained, iron is worth checking before attributing everything to hormones.",
+      "sources": [
+        {
+          "title": "NICE guideline NG88: Heavy menstrual bleeding",
+          "url": "https://www.nice.org.uk/guidance/ng88"
+        }
+      ]
+    },
+    {
+      "id": "lookalikes",
+      "title": "Conditions that look like perimenopause",
+      "grade": "Strong",
+      "summary": "Many perimenopause symptoms overlap with other common, treatable conditions in midlife.",
+      "points": [
+        "Thyroid disease: fatigue, weight change, palpitations, anxiety, heavy or irregular periods.",
+        "Iron deficiency: fatigue, hair shedding, brain fog.",
+        "Depression and anxiety: low mood, poor sleep, irritability.",
+        "Sleep apnea: unrefreshing sleep, morning headaches, fatigue; becomes more common after menopause.",
+        "Medication side effects."
+      ],
+      "meaning": "Symptoms that do not follow your cycle, or that are severe, deserve a look from more than one angle. Tide's report lists them so you can ask.",
+      "sources": [
+        {
+          "title": "The Menopause Society: Menopause education for patients",
+          "url": "https://menopause.org/for-women"
+        }
+      ]
+    },
+    {
+      "id": "vasomotor",
+      "title": "Hot flashes and night sweats",
+      "grade": "Strong",
+      "summary": "Vasomotor symptoms are the hallmark of the transition and can begin in perimenopause, while periods are still regular for some people.",
+      "points": [
+        "In the SWAN study, frequent hot flashes lasted a median of 7.4 years in total, and longer for those whose symptoms started early.",
+        "Night sweats are a major cause of broken sleep in the transition.",
+        "Effective treatments exist, including hormone therapy and several non-hormonal options."
+      ],
+      "meaning": "Track frequency over months. A rising trend is useful information for a conversation about treatment.",
+      "sources": [
+        {
+          "title": "Avis et al. Duration of menopausal vasomotor symptoms (SWAN). JAMA Intern Med, 2015",
+          "url": "https://doi.org/10.1001/jamainternmed.2014.8063"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "title": "Sleep changes in the transition",
+      "grade": "Moderate",
+      "summary": "Sleep problems become more common across the menopausal transition, especially waking during the night.",
+      "points": [
+        "Night sweats explain some of it, but sleep disruption also occurs without them.",
+        "Falling progesterone, mood changes and life stress all contribute.",
+        "Cognitive behavioral therapy for insomnia (CBT-I) has good evidence in midlife women."
+      ],
+      "meaning": "Logging 3am waking and night sweats separately helps tell hormonal sleep disruption from other causes.",
+      "sources": [
+        {
+          "title": "Australasian Menopause Society: Sleep disturbance and the menopause",
+          "url": "https://www.menopause.org.au/hp/information-sheets/sleep-disturbance-and-the-menopause2"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "title": "Mood in perimenopause",
+      "grade": "Strong",
+      "summary": "The risk of depressive symptoms and depression rises during the menopausal transition, including in people with no prior history.",
+      "points": [
+        "Risk is highest in perimenopause, when hormones fluctuate most, and with hot flashes, poor sleep and stressful life events.",
+        "Irritability and anxiety are also common.",
+        "Guidelines recommend antidepressants and therapy as first-line treatment; estrogen is not approved for depression but has shown antidepressant effects in perimenopause, especially with hot flashes."
+      ],
+      "meaning": "Logging brief versus all-day mood episodes helps separate cycle-linked mood changes from a persistent low mood that deserves support.",
+      "sources": [
+        {
+          "title": "Maki et al. Guidelines for the evaluation and treatment of perimenopausal depression. Menopause, 2018",
+          "url": "https://doi.org/10.1097/GME.0000000000001174"
+        }
+      ]
+    },
+    {
+      "id": "luteal-symptoms",
+      "title": "Premenstrual symptoms and how to measure them",
+      "grade": "Moderate",
+      "summary": "Cycle-linked symptoms are confirmed by daily ratings across at least two cycles, showing symptoms in the premenstrual week that clear within a few days of bleeding.",
+      "points": [
+        "The Daily Record of Severity of Problems (DRSP) rates each symptom once a day at its worst. Tide uses the same idea: peak intensity per day.",
+        "Premenstrual symptoms often intensify in perimenopause as hormone swings get bigger.",
+        "PMDD is a treatable condition marked by severe premenstrual mood symptoms."
+      ],
+      "meaning": "Patterns that cluster in your late luteal days point toward hormonal sensitivity.",
+      "sources": [
+        {
+          "title": "Endicott, Nee, Harrison. Daily Record of Severity of Problems. Arch Womens Ment Health, 2006",
+          "url": "https://doi.org/10.1007/s00737-005-0103-y"
+        }
+      ]
+    },
+    {
+      "id": "mrs",
+      "title": "The Menopause Rating Scale",
+      "grade": "Strong",
+      "summary": "A validated 11-question scale covering physical, psychological and urogenital symptoms, each scored 0 to 4.",
+      "points": [
+        "Totals: 0 to 4 none or little, 5 to 8 mild, 9 to 15 moderate, 16 or more severe.",
+        "Most useful as a trend over months rather than a single score."
+      ],
+      "meaning": "Tide's monthly check-in uses this scale so your scores can be compared with research and shared with a clinician.",
+      "sources": [
+        {
+          "title": "Heinemann et al. The Menopause Rating Scale: a methodological review. Health Qual Life Outcomes, 2004",
+          "url": "https://doi.org/10.1186/1477-7525-2-45"
+        },
+        {
+          "title": "Heinemann et al. The MRS as outcome measure for hormone treatment? A validation study. Health Qual Life Outcomes, 2004",
+          "url": "https://doi.org/10.1186/1477-7525-2-67"
+        }
+      ]
+    },
+    {
+      "id": "vaccines",
+      "title": "Vaccines and cycle length",
+      "grade": "Strong",
+      "summary": "In a global study of 19,622 people, COVID-19 vaccination was linked to a small increase in cycle length, under one day on average, with no change in period length. For most people it resolved the following cycle.",
+      "points": [
+        "The change was largest (just under a day) when two doses were given in the same cycle.",
+        "It did not differ by vaccine type (mRNA, adenovirus vector or inactivated virus).",
+        "Evidence for other vaccines is limited; any immune response could plausibly have a similar small effect."
+      ],
+      "meaning": "Tide compares cycles after a logged vaccination with your usual length.",
+      "sources": [
+        {
+          "title": "Edelman et al. Menstrual cycle length and COVID-19 vaccination: global cohort. BMJ Medicine, 2022",
+          "url": "https://doi.org/10.1136/bmjmed-2022-000297"
+        }
+      ]
+    },
+    {
+      "id": "exercise",
+      "title": "Exercise, fuel and your cycle",
+      "grade": "Strong",
+      "summary": "Exercise itself does not disrupt cycles. Low energy availability does: when training outpaces how much you eat, the body can delay or skip ovulation.",
+      "points": [
+        "Signs include longer or missed cycles, fatigue, frequent injury and poor recovery.",
+        "Moderate, well-fuelled exercise supports bone, heart, mood and sleep through the transition.",
+        "Strength training is especially valuable in midlife to protect muscle and bone."
+      ],
+      "meaning": "Tide compares cycle length after heavier and lighter training stretches to see if your body is sensitive to load.",
+      "sources": [
+        {
+          "title": "Mountjoy et al. IOC consensus statement on Relative Energy Deficiency in Sport. Br J Sports Med, 2023",
+          "url": "https://doi.org/10.1136/bjsports-2023-106994"
+        }
+      ]
+    },
+    {
+      "id": "stress-illness",
+      "title": "Stress, illness and late periods",
+      "grade": "Moderate",
+      "summary": "Significant stress or illness in the first half of a cycle can delay ovulation through the hypothalamus, which pushes the next period later. Once ovulation happens, the period usually follows about 12 to 14 days later.",
+      "points": [
+        "A single late cycle after a stressful or sick stretch is common and usually resolves the next cycle."
+      ],
+      "meaning": "Tide looks for illness and stress logged early in a cycle when a period runs late.",
+      "sources": []
+    },
+    {
+      "id": "onset-timing",
+      "title": "Why periods might start at night",
+      "grade": "Weak",
+      "summary": "Very little research has looked at the time of day bleeding starts, so there is no reliable answer yet.",
+      "points": [
+        "The hormone drop that triggers a period unfolds over a day or two; the exact hour bleeding shows is probably influenced by circadian rhythms and by posture (lying down overnight, then standing in the morning).",
+        "There is no good evidence that a single workout triggers a period that night. Training load over weeks does affect cycle length.",
+        "Your own data, compared fairly against how often you exercise on any day, is the best evidence available for you."
+      ],
+      "meaning": "Tide treats this as a personal experiment and will only point to a link once it beats coincidence.",
+      "sources": []
+    },
+    {
+      "id": "weight",
+      "title": "Weight and body composition in midlife",
+      "grade": "Strong",
+      "summary": "In SWAN, the rate of fat gain roughly doubled at the start of the menopause transition and lean (muscle) mass began to decline, continuing until about 2 years after the final period. Total weight kept rising at the same steady pace, so the scale alone hides the change.",
+      "points": [
+        "Strength training and adequate protein help protect muscle through the transition.",
+        "Sleep loss and stress also affect appetite and weight."
+      ],
+      "meaning": "Waist measurements, strength and how clothes fit can show changes the scale misses. Strength training and enough protein help protect muscle.",
+      "sources": [
+        {
+          "title": "Greendale et al. Changes in body composition and weight during the menopause transition (SWAN). JCI Insight, 2019",
+          "url": "https://doi.org/10.1172/jci.insight.124865"
+        }
+      ]
+    },
+    {
+      "id": "brain-fog",
+      "title": "Brain fog",
+      "grade": "Moderate",
+      "summary": "SWAN found that the ability to learn new material dips temporarily during perimenopause and returns to premenopausal levels after menopause.",
+      "points": [
+        "Poor sleep, mood symptoms and low iron make it worse.",
+        "It is common, real and usually temporary."
+      ],
+      "meaning": "Track whether your fog follows your cycle, your sleep, or neither.",
+      "sources": [
+        {
+          "title": "Greendale et al. Effects of the menopause transition and hormone use on cognitive performance in midlife women (SWAN). Neurology, 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19470968/"
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "When menopause tends to happen",
+      "grade": "Moderate",
+      "summary": "The average age of menopause in the US is about 51 to 52. Perimenopause usually starts in the 40s and lasts several years; early perimenopause alone can last up to about 5 years, and some people pass through it quickly.",
+      "points": [
+        "Your mother's age at menopause is one of the better-known predictors of your own timing.",
+        "Smoking is linked to earlier menopause.",
+        "There is currently no proven way to delay the onset of perimenopause or menopause."
+      ],
+      "meaning": "Tide's outlook uses these factors loosely and shows wide uncertainty on purpose.",
+      "sources": [
+        {
+          "title": "Gillian Goddard, MD: How do I know if I am in perimenopause? (ParentData)",
+          "url": "https://parentdata.org/?p=14179"
+        }
+      ]
+    },
+    {
+      "id": "hormone-therapy",
+      "title": "Hormone therapy basics",
+      "grade": "Strong",
+      "summary": "For healthy people under 60, or within 10 years of their final period, with bothersome hot flashes or night sweats, the benefits of hormone therapy generally outweigh the risks.",
+      "points": [
+        "It is the most effective treatment for vasomotor symptoms and also prevents bone loss.",
+        "Type, dose, route and personal history all matter; it is an individual decision.",
+        "It can be used in perimenopause, often alongside contraception or a progestin to manage bleeding."
+      ],
+      "meaning": "If your symptom scores rise, this is a reasonable conversation to have with a clinician who specializes in menopause.",
+      "sources": [
+        {
+          "title": "The 2022 hormone therapy position statement of The North American Menopause Society. Menopause, 2022",
+          "url": "https://doi.org/10.1097/GME.0000000000002028"
+        }
+      ]
+    },
+    {
+      "id": "postpartum",
+      "title": "Cycles after pregnancy",
+      "grade": "Strong",
+      "summary": "Cycles after birth, and especially while breastfeeding, are often irregular and are not a guide to your baseline. Postpartum thyroiditis affects some people in the first year after birth and can mimic perimenopause.",
+      "points": [
+        "Tide leaves pregnancy, postpartum and breastfeeding windows out of your averages while keeping them in your history."
+      ],
+      "meaning": "Add these windows in Profile so your baseline reflects your body now.",
+      "sources": []
+    },
+    {
+      "id": "goddard",
+      "title": "A trusted reader of new research",
+      "grade": "Strong",
+      "summary": "Dr. Gillian Goddard, an NYC endocrinologist, writes the Hot Flash newsletter on ParentData about hormones in the post-reproductive years, with a focus on what the evidence does and does not show.",
+      "points": [
+        "Tide's monthly research review favours sources like hers, the Menopause Society, SWAN and Cochrane reviews over single small studies or headlines."
+      ],
+      "meaning": "Grades in this library follow the same spirit: Strong, Moderate, Early or Weak.",
+      "sources": [
+        {
+          "title": "Introducing Gillian Goddard (ParentData)",
+          "url": "https://parentdata.org/introducing-gillian-goddard/"
+        }
+      ]
+    }
+  ]
+}

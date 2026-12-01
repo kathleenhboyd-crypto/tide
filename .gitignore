@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+# Never commit personal health data
+private/
+*.cluedata
+*-backup*.json
