@@ -1,20 +1,72 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect } from 'preact/hooks';
+import { createPortal } from 'preact/compat';
+import { useEffect, useRef } from 'preact/hooks';
 import { Icon } from './icons';
 
+/*
+ * Open sheets, newest last. The Android back gesture closes only the top one, and the page scroll
+ * lock is counted so nested sheets restore it correctly.
+ */
+const openSheets: { id: number; close: () => void; closedByBack: boolean }[] = [];
+let nextSheetId = 1;
+let suppressPops = 0;
+let lockCount = 0;
+let savedOverflow = '';
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    if (suppressPops > 0) {
+      suppressPops--;
+      return;
+    }
+    const top = openSheets[openSheets.length - 1];
+    if (top) {
+      top.closedByBack = true;
+      top.close();
+    }
+  });
+}
+
+function lockScroll() {
+  if (lockCount++ === 0) {
+    savedOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+}
+function unlockScroll() {
+  lockCount = Math.max(0, lockCount - 1);
+  if (lockCount === 0) document.body.style.overflow = savedOverflow;
+}
+
 export function Sheet({ open, onClose, title, sub, children }: { open: boolean; onClose: () => void; title?: string; sub?: string; children: ComponentChildren }) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const entry = { id: nextSheetId++, close: () => closeRef.current(), closedByBack: false };
+    openSheets.push(entry);
+    lockScroll();
+    history.pushState({ tideSheet: entry.id }, '');
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeRef.current();
     document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      const i = openSheets.indexOf(entry);
+      if (i >= 0) openSheets.splice(i, 1);
+      unlockScroll();
+      // Closed with a button: remove the history step this sheet added, without closing anything else.
+      if (!entry.closedByBack && history.state?.tideSheet === entry.id) {
+        suppressPops++;
+        history.back();
+      }
     };
   }, [open]);
+
   if (!open) return null;
-  return (
+  // Rendered into <body> so the sheet is always positioned against the phone screen,
+  // never against a scrolled or animated screen container.
+  return createPortal(
     <>
       <div class="scrim" onClick={onClose} />
       <div class="sheet" role="dialog" aria-modal="true" aria-label={title}>
@@ -32,7 +84,8 @@ export function Sheet({ open, onClose, title, sub, children }: { open: boolean; 
         )}
         {children}
       </div>
-    </>
+    </>,
+    document.body,
   );
 }
 
